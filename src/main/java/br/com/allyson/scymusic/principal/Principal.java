@@ -12,6 +12,8 @@ public class Principal {
     private ApiUsage api = new ApiUsage();
     private ConvertData conversor = new ConvertData();
 
+    private final String BASE_URL = "https://api.audiometa.io/v1/";
+
     public void showMenu(){
         int userInput = -1;
 
@@ -43,8 +45,10 @@ public class Principal {
     }
 
     private void registerArtists() {
-        System.out.println("yo mickeyy");
-        var json = api.getData("https://api.audiometa.io/v1/search?q=drake&type=artist&limit=1");
+        System.out.println("Who are you looking for?");
+        var userArtist = scanner.nextLine();
+
+        var json = api.getData(BASE_URL + "search?q=" + userArtist.replace(" ", "+") +"&type=artist&limit=1");
         ArtistData artistData = conversor.getData(json, ArtistData.class);
 
         System.out.println(artistData);
