@@ -1,18 +1,26 @@
 package br.com.allyson.scymusic.principal;
 
+import br.com.allyson.scymusic.model.Artist;
 import br.com.allyson.scymusic.model.ArtistData;
+import br.com.allyson.scymusic.repository.ArtistRepository;
 import br.com.allyson.scymusic.service.ApiUsage;
 import br.com.allyson.scymusic.service.ConvertData;
 
 import java.util.Scanner;
 
 public class Principal {
+    private ArtistRepository artistRepository;
+
     private Scanner scanner = new Scanner(System.in);
 
     private ApiUsage api = new ApiUsage();
     private ConvertData conversor = new ConvertData();
 
     private final String BASE_URL = "https://api.audiometa.io/v1/";
+
+    public Principal(ArtistRepository artistRepository) {
+        this.artistRepository = artistRepository;
+    }
 
     public void showMenu(){
         int userInput = -1;
@@ -50,11 +58,13 @@ public class Principal {
 
         var json = api.getData(BASE_URL + "search?q=" + userArtist.replace(" ", "+") +"&type=artist&limit=1");
         ArtistData artistData = conversor.getData(json, ArtistData.class);
-
-        System.out.println(artistData);
+        Artist artist = new Artist(artistData);
+        artistRepository.save(artist);
     }
 
     private void registerMusics() {
-
+        
     }
+
+
 }
