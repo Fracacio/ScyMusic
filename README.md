@@ -2,8 +2,6 @@
 
 <p align="center"><b>A Java application for exploring artists and music, integrating external API data and persisting information in a relational database.</b></p>
 
----
-
 <details open="open">
 <summary>Table of Contents</summary>
   
@@ -21,7 +19,6 @@
 - [Contributing](#contribute)
 
 </details>
----
 
 <h2 id="screenshots">Screenshots</h2>
 
@@ -36,8 +33,6 @@
 ### Music Search
 
 <img width="1721" height="246" alt="image" src="https://github.com/user-attachments/assets/2c4e6ccc-5224-4a50-a315-62897ca65a13" />
-
----
 
 <h2 id="started">Getting Started</h2>
 
@@ -93,8 +88,6 @@ mvn spring-boot:run
 
 Alternatively, you can run the application directly through your preferred Java IDE.
 
----
-
 <h2 id="features">Features</h2>
 
 - **Artist Registration:** Search for artists through the external API and save their information locally.
@@ -103,7 +96,6 @@ Alternatively, you can run the application directly through your preferred Java 
 - **Artist-Based Search:** Find music associated with a specific artist.
 - **Artist Information:** Explore information about registered artists.
 
----
 
 <h2 id="technologies">Technologies</h2>
 
@@ -114,7 +106,6 @@ Alternatively, you can run the application directly through your preferred Java 
 - **Jackson:** JSON serialization and deserialization.
 - **Maven:** Dependency management and project build.
 
----
 
 <h2 id="external-api">External API</h2>
 
@@ -124,7 +115,6 @@ For more information about available endpoints and API usage, check the official
 
 [AudioMeta API Documentation](https://audiometa.io/dashboard/api/docs)
 
----
 
 <h2 id="structure">Project Structure</h2>
 
@@ -142,13 +132,11 @@ src/
          └── application.properties
 ```
 
----
 
 <h2 id="license">License</h2>
 
 This project is licensed under the [MIT License](LICENSE).
 
----
 
 <h2 id="contribute">Contributing</h2>
 
