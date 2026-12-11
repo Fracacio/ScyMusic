@@ -1,6 +1,6 @@
 <h1 align="center" style="font-weight: bold;">ScyMusic</h1>
 
-<p align="center">   \<b>A Java application for exploring artists and music, integrating external API data and persisting information in a relational database.\</b> \</p>
+<p align="center"><b>A Java application for exploring artists and music, integrating external API data and persisting information in a relational database.</b></p>
 
 ---
 
