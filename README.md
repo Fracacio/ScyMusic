@@ -21,7 +21,7 @@
 
 ---
 
-\<h2 id="screenshots">📸 Screenshots\</h2>
+<h2 id="screenshots">Screenshots</h2>
 
 ### Main Menu
 
@@ -37,11 +37,11 @@
 
 ---
 
-\<h2 id="started">🚀 Getting Started\</h2>
+<h2 id="started">🚀 Getting Started</h2>
 
 Follow the instructions below to run ScyMusic locally.
 
-\<h3 id="prerequisites">Prerequisites\</h3>
+<h3 id="prerequisites">Prerequisites</h3>
 
 Before starting, make sure you have installed:
 
@@ -50,7 +50,7 @@ Before starting, make sure you have installed:
 - [PostgreSQL](https://www.postgresql.org/)
 - [Git](https://git-scm.com/)
 
-\<h3 id="cloning">Cloning\</h3>
+<h3 id="cloning">Cloning</h3>
 
 Clone the repository:
 
@@ -64,7 +64,7 @@ Navigate to the project directory:
 cd ScyMusic
 ```
 
-\<h3 id="environment-variables">Environment Variables\</h3>
+<h3 id="environment-variables">Environment Variables</h3>
 
 ScyMusic uses system environment variables to configure the PostgreSQL database connection.
 
@@ -81,7 +81,7 @@ After configuring the variables, restart your terminal or IDE if necessary.
 
 Also, make sure PostgreSQL is running and the `scymusic` database has been created.
 
-\<h3 id="starting">Starting\</h3>
+<h3 id="starting">Starting</h3>
 
 Run the application using Maven:
 
@@ -93,7 +93,7 @@ Alternatively, you can run the application directly through your preferred Java 
 
 ---
 
-\<h2 id="features">✨ Features\</h2>
+<h2 id="features">Features</h2>
 
 - **Artist Registration:** Search for artists through the external API and save their information locally.
 - **Music Registration:** Retrieve an artist's tracks and persist their information in the database.
@@ -103,7 +103,7 @@ Alternatively, you can run the application directly through your preferred Java 
 
 ---
 
-\<h2 id="technologies">🛠️ Technologies\</h2>
+<h2 id="technologies">Technologies</h2>
 
 - **Java:** Main programming language.
 - **Spring Data JPA:** Database interaction and persistence.
@@ -114,7 +114,7 @@ Alternatively, you can run the application directly through your preferred Java 
 
 ---
 
-\<h2 id="external-api">🔗 External API\</h2>
+<h2 id="external-api">External API</h2>
 
 ScyMusic uses the **AudioMeta API** to retrieve artist and music information.
 
@@ -124,7 +124,7 @@ For more information about available endpoints and API usage, check the official
 
 ---
 
-\<h2 id="structure">📂 Project Structure\</h2>
+<h2 id="structure">Project Structure</h2>
 
 ```text
 src/
@@ -142,13 +142,13 @@ src/
 
 ---
 
-\<h2 id="license">📄 License\</h2>
+<h2 id="license">License</h2>
 
 This project is licensed under the [MIT License](LICENSE).
 
 ---
 
-\<h2 id="contribute">📫 Contributing\</h2>
+<h2 id="contribute">Contributing</h2>
 
 Contributions are welcome!
 
