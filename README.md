@@ -4,21 +4,23 @@
 
 ---
 
-## 📑 Table of Contents
-
-- [📸 Screenshots](#screenshots)
-- [🚀 Getting Started](#started)
+<details open="open">
+<summary>Table of Contents</summary>
+  
+- [Screenshots](#screenshots)
+- [Getting Started](#started)
   - [Prerequisites](#prerequisites)
   - [Cloning](#cloning)
   - [Environment Variables](#environment-variables)
   - [Starting](#starting)
-- [✨ Features](#features)
-- [🛠️ Technologies](#technologies)
-- [🔗 External API](#external-api)
-- [📂 Project Structure](#structure)
-- [📄 License](#license)
-- [📫 Contributing](#contribute)
+- [Features](#features)
+- [Technologies](#technologies)
+- [External API](#external-api)
+- [Project Structure](#structure)
+- [License](#license)
+- [Contributing](#contribute)
 
+</details>
 ---
 
 <h2 id="screenshots">Screenshots</h2>
@@ -37,7 +39,7 @@
 
 ---
 
-<h2 id="started">🚀 Getting Started</h2>
+<h2 id="started">Getting Started</h2>
 
 Follow the instructions below to run ScyMusic locally.
 
