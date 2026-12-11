@@ -25,6 +25,7 @@ public class Principal {
     private ConvertData conversor = new ConvertData();
 
     List<Artist> artists = new ArrayList<>();
+    List<Music> musics = new ArrayList<>();
 
     private final String BASE_URL = "https://api.audiometa.io/v1/";
 
@@ -44,6 +45,8 @@ public class Principal {
                     3 | List musics
                     4 | Search musics by artist
                     5 | Search artist info
+                    ==============================
+                    0 | leave
                     """;
 
             System.out.println(menu);
@@ -58,6 +61,7 @@ public class Principal {
                     registerMusics();
                     break;
                 case 3:
+                    listMusics();
                     break;
                 case 4:
                     searchMusicsByArtist();
@@ -114,10 +118,14 @@ public class Principal {
         }
     }
 
+    private void listMusics(){
+        musics = musicRepository.findAll();
+        musics.stream()
+                .forEach(m -> System.out.println(m.getName() + " | " + m.getArtist().getName()+"\n"));
+    }
+
     private void searchMusicsByArtist() {
         System.out.println("Who are you looking for?");
         var userArtist = scanner.nextLine();
-
-
     }
 }
