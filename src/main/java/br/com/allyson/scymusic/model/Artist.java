@@ -2,6 +2,9 @@ package br.com.allyson.scymusic.model;
 
 import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "artist")
 public class Artist {
@@ -12,6 +15,8 @@ public class Artist {
     private String name;
     private Integer popularity;
 
+    @OneToMany(mappedBy = "artist", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<Music> musics = new ArrayList<>();
 
     public Artist(ArtistData artistData) {
         this.audiomackID = artistData.artists().items().getFirst().audiomackID();
@@ -51,5 +56,14 @@ public class Artist {
 
     public void setAudiomackID(String audiomackID) {
         this.audiomackID = audiomackID;
+    }
+
+    public List<Music> getMusics() {
+        return musics;
+    }
+
+    public void setMusics(List<Music> musics) {
+        musics.forEach(m -> m.setArtist(this));
+        this.musics = musics;
     }
 }

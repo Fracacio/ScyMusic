@@ -1,9 +1,6 @@
 package br.com.allyson.scymusic.model;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 @Entity
 public class Music {
@@ -13,6 +10,9 @@ public class Music {
     private String audiomackID;
     private String name;
     private Integer popularity;
+
+    @ManyToOne
+    private Artist artist;
 
     public Music(MusicData.Items musicData) {
         this.popularity = musicData.popularity();
@@ -52,5 +52,13 @@ public class Music {
 
     public void setPopularity(Integer popularity) {
         this.popularity = popularity;
+    }
+
+    public Artist getArtist() {
+        return artist;
+    }
+
+    public void setArtist(Artist artist) {
+        this.artist = artist;
     }
 }

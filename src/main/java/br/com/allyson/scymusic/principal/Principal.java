@@ -13,6 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class Principal {
     private ArtistRepository artistRepository;
@@ -102,12 +103,14 @@ public class Principal {
 
             var json = api.getData(BASE_URL + "artists/" + foundedArtist.getAudiomackID() + "/tracks");
             MusicData musicData = conversor.getData(json, MusicData.class);
-            musicData.items().forEach(m -> {
-                Music music = new Music(m);
-                musicRepository.save(music);
-            });
+            List<Music> musics = musicData.items().stream()
+                    .map(m -> new Music(m))
+                    .collect(Collectors.toList());
+
+            foundedArtist.setMusics(musics);
+            artistRepository.save(foundedArtist);
         } else{
-            System.out.println("sfdr");
+            System.out.println("Artist not founded.");
         }
     }
 
