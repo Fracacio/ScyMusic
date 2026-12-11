@@ -2,24 +2,34 @@ package br.com.allyson.scymusic.principal;
 
 import br.com.allyson.scymusic.model.Artist;
 import br.com.allyson.scymusic.model.ArtistData;
+import br.com.allyson.scymusic.model.Music;
+import br.com.allyson.scymusic.model.MusicData;
 import br.com.allyson.scymusic.repository.ArtistRepository;
+import br.com.allyson.scymusic.repository.MusicRepository;
 import br.com.allyson.scymusic.service.ApiUsage;
 import br.com.allyson.scymusic.service.ConvertData;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import java.util.Scanner;
 
 public class Principal {
     private ArtistRepository artistRepository;
+    private MusicRepository musicRepository;
 
     private Scanner scanner = new Scanner(System.in);
 
     private ApiUsage api = new ApiUsage();
     private ConvertData conversor = new ConvertData();
 
+    List<Artist> artists = new ArrayList<>();
+
     private final String BASE_URL = "https://api.audiometa.io/v1/";
 
-    public Principal(ArtistRepository artistRepository) {
+    public Principal(ArtistRepository artistRepository, MusicRepository musicRepository) {
         this.artistRepository = artistRepository;
+        this.musicRepository = musicRepository;
     }
 
     public void showMenu(){
@@ -30,6 +40,9 @@ public class Principal {
                     Hello! Welcome to my system.
                     1 | register artists
                     2 | register musics
+                    3 | List musics
+                    4 | Search musics by artist
+                    5 | Search artist info
                     """;
 
             System.out.println(menu);
@@ -43,6 +56,13 @@ public class Principal {
                 case 2:
                     registerMusics();
                     break;
+                case 3:
+                    break;
+                case 4:
+                    searchMusicsByArtist();
+                    break;
+                case 5:
+                    break;
                 case 0:
                     System.out.println("adios");
                     break;
@@ -50,6 +70,12 @@ public class Principal {
                     System.out.println("invalid input. Please, try again.");
             }
         }
+    }
+
+    private void listArtists(){
+        artists = artistRepository.findAll();
+        artists.stream()
+                .forEach(a -> System.out.println(a.getName()));
     }
 
     private void registerArtists() {
@@ -63,8 +89,32 @@ public class Principal {
     }
 
     private void registerMusics() {
-        
+        listArtists();
+        System.out.println("From what artist?");
+        var userArtist = scanner.nextLine();
+
+        Optional<Artist> artist = artists.stream()
+                .filter(a -> a.getName().toLowerCase().contains(userArtist.toLowerCase()))
+                .findFirst();
+
+        if(artist.isPresent()){
+            var foundedArtist = artist.get();
+
+            var json = api.getData(BASE_URL + "artists/" + foundedArtist.getAudiomackID() + "/tracks");
+            MusicData musicData = conversor.getData(json, MusicData.class);
+            musicData.items().forEach(m -> {
+                Music music = new Music(m);
+                musicRepository.save(music);
+            });
+        } else{
+            System.out.println("sfdr");
+        }
     }
 
+    private void searchMusicsByArtist() {
+        System.out.println("Who are you looking for?");
+        var userArtist = scanner.nextLine();
 
+
+    }
 }
