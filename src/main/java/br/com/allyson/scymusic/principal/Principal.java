@@ -67,6 +67,7 @@ public class Principal {
                     searchMusicsByArtist();
                     break;
                 case 5:
+                    System.out.println("work in progress!");
                     break;
                 case 0:
                     System.out.println("adios");
