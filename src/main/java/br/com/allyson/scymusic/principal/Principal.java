@@ -125,7 +125,20 @@ public class Principal {
     }
 
     private void searchMusicsByArtist() {
+        listArtists();
         System.out.println("Who are you looking for?");
         var userArtist = scanner.nextLine();
+
+        Optional<Artist> artist = artists.stream()
+                .filter(a -> a.getName().toLowerCase().contains(userArtist.toLowerCase()))
+                .findFirst();
+
+        if(artist.isPresent()){
+            var foundedArtist = artist.get();
+
+            var musicArtist = musicRepository.findByArtist_Id(foundedArtist.getId());
+            musicArtist.stream()
+                    .forEach(m -> System.out.println(m.getName() + " | " + m.getArtist().getName()+"\n"));
+        }
     }
 }
